@@ -136,7 +136,7 @@ def show_compare():
     m_before, _ = evaluate_points(QCPipeline(LLM), TEST_POINTS)
     pipe = STATE["opt_pipe"]
     if pipe is None:
-        return "请先在「提示词自动优化」页签运行一次优化，再回来看对照实验。"
+        return "请先在“提示词自动优化”页签运行一次优化，再回来看对照实验。"
     m_after, _ = evaluate_points(pipe, TEST_POINTS)
     b = baseline_single_threshold(DEV_POINTS, TEST_POINTS)
     md = f"""
@@ -146,7 +146,7 @@ def show_compare():
 | 基线2：多智能体·人工经验提示词 | {m_before['漏检率 FNR']:.1%} | {m_before['过杀率 FPR']:.1%} | {m_before['查全率 Recall']:.1%} | {m_before['类型准确率']:.1%} | {m_before['分级一致率']:.1%} | {m_before['万元损失(元/万件)']:,.0f} |
 | 本方案：多智能体·提示词自动优化 | {m_after['漏检率 FNR']:.1%} | {m_after['过杀率 FPR']:.1%} | {m_after['查全率 Recall']:.1%} | {m_after['类型准确率']:.1%} | {m_after['分级一致率']:.1%} | {m_after['万元损失(元/万件)']:,.0f} |
 
-**读法**：基线1 只能回答「良/不良」，且为压低漏检必须把阈值降到 12% 过杀；多智能体在 0% 过杀下把漏检压到 0，
+**读法**：基线1 只能回答“良/不良”，且为压低漏检必须把阈值降到 12% 过杀；多智能体在 0% 过杀下把漏检压到 0，
 并额外给出缺陷类型与处置建议——这是单模型做不到的部分。
 """
     return md
@@ -173,7 +173,7 @@ with gr.Blocks(title="多智能体工业质检 Demo") as demo:
         btn.click(random_sample, inputs=[part], outputs=[img_out, heat_out, gt_out, perc_out, ana_out, grd_out])
 
     with gr.Tab("② 提示词自动优化"):
-        gr.Markdown("反思 Agent 会从误判中诊断「哪条判据错了」，再用 dev 集的标注样本反推新的判据边界，写回提示词。")
+        gr.Markdown("反思 Agent 会从误判中诊断“哪条判据错了”，再用 dev 集的标注样本反推新的判据边界，写回提示词。")
         with gr.Row():
             rounds = gr.Slider(4, 12, value=10, step=1, label="优化轮数")
             run_btn = gr.Button("▶ 运行优化闭环", variant="primary")
