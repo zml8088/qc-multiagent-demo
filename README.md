@@ -6,6 +6,20 @@
 
 ---
 
+## 新用户从这里开始
+
+只想把项目跑起来看效果，按下面顺序看，十分钟够：
+
+1. **第 3 节 快速开始（本地）**——装依赖、跑实验、启动页面，命令可直接复制，Windows 本机走这条路最快。
+2. **第 4 节 AUP 云端演示**——要发链接给别人看或答辩演示，重点看 4.2（传项目）、4.3（装依赖并启动）、4.4（访问页面）；4.5 是三个页签的实拍截图，可以先看图了解界面长什么样。
+3. **第 1 节 效果表**——三种方案的六项指标，跑完对照着看数字。
+4. **第 9 节 已知问题与避坑**——跑不通先来这里，云端代理子路径、字体缺字、pip 编码这几个高频坑都写了。
+5. **VERIFICATION.md**——一份外部使用者验证记录，说明别人照着文档也能跑通。
+
+可以先跳过的：第 2 节讲原理和架构，第 5 节是目录说明，第 6、7 节是可选扩展（接真实大模型、换真实数据集），第 8 节是报告图表索引——都不影响运行，按需查即可。
+
+---
+
 ## 1. 这个 Demo 解决什么问题
 
 > 开源仓库：<https://github.com/zml8088/qc-multiagent-demo> （克隆与云端部署命令见第 3、4 节）
@@ -96,7 +110,7 @@ AUP Learning Cloud（`tpe.aupcloud.io`）是 JupyterHub 那一套，登录后先
 
 ### 4.2 把项目传到云端（最容易漏的一步）
 
-云端是另一台 Linux 机器（用户名一般是 `jovyan`），看不到你本地 Windows 上的任何文件。所以在云端终端里执行
+云端是另一台 Linux 机器（用户名一般是 `jovyan`），看不到本地 Windows 上的任何文件。所以在云端终端里执行
 
 ```bash
 cd C:\Users\zmm\...\qc-multiagent-demo      # 会报 No such file or directory
@@ -154,6 +168,7 @@ python -m pip install -r requirements.txt
 python -c "import cv2, gradio, numpy, matplotlib; print('deps OK')"   # 验证装进了当前 python
 
 QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/<用户名>/proxy/7860 python app.py
+#成功后会弹出一个打开网站的提示，打开即可
 ```
 
 依赖为什么要这么装：用 `python -m pip` 而不是裸 `pip`，避免装到另一个解释器里。`-i` 参数不要加清华源，AUP Learning Cloud（容器是 Python 3.12 + pip 25.2）上官方 PyPI 是通的，清华源反而取不到包，加了会报 `Could not find a version that satisfies the requirement gradio>=4.0 (from versions: none)`。确实需要镜像的话换阿里云，`-i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com`。
@@ -294,6 +309,7 @@ qc-multiagent-demo/
 │   ├── make_report_docx.py    # 把实践报告 Markdown 排版为 .docx（宋体/黑体/表格/页码）
 │   └── publish.sh             # 一键绑 remote 并推送到 GitHub / Gitee
 ```
+
 
 
 ## 6. 接入真实大模型（可选）
