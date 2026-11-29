@@ -10,17 +10,17 @@
 
 动手之前主要想了三件事：
 
-1. 数据从哪来。产线级别的标注数据集不好找，这里用 OpenCV 程序化合成缺陷图像，生成的时候就带着 ground truth，仓库不依赖任何外部数据，谁跑结果都一样。
+1. 数据从哪来。产线级别的标注数据集不好找，这里用 OpenCV 程序化合成缺陷图像，生成的时候就带着 ground truth，仓库不依赖任何外部数据。
 2. 为什么不让大模型直接看图。视觉大模型对多长算划痕、多大算缺料这类几何判据给不出稳定输出，同一张图两次问结果可能不同。所以看图这件事交给经典 CV，大模型只处理提取好的特征，做语义判断。
 3. 提示词怎么调。阈值写死在提示词里，换一批光照或工件就失准，人工逐条改又慢又碰运气。所以做了自动优化闭环，让 Agent 自己从误判里学。
 
 下面是 160 件独立 test 集上的实测（调优只用 dev 集，test 集最后才跑）：
 
-| 方案                   | 漏检率    | 过杀率    | 类型准确率     | 分级一致率     | 综合准确率    | 万元损失     |
-| -------------------- | ------ | ------ | --------- | --------- | -------- | -------- |
-| 基线1：单模型·异常分阈值        | 1.8%   | 12.5%  | 不支持       | 不支持       | 95.0%    | 9.25 万元  |
-| 基线2：多智能体·人工经验提示词     | 19.6%  | 0%     | 75.6%     | 50.0%     | 86.3%    | 68.75 万元 |
-| 本方案：多智能体·提示词自动优化 | 0% | 0% | 82.1% | 75.0% | 100% | 0    |
+| 方案               | 漏检率   | 过杀率   | 类型准确率 | 分级一致率 | 综合准确率 | 万元损失     |
+| ---------------- | ----- | ----- | ----- | ----- | ----- | -------- |
+| 基线1：单模型·异常分阈值    | 1.8%  | 12.5% | 不支持   | 不支持   | 95.0% | 9.25 万元  |
+| 基线2：多智能体·人工经验提示词 | 19.6% | 0%    | 75.6% | 50.0% | 86.3% | 68.75 万元 |
+| 本方案：多智能体·提示词自动优化 | 0%    | 0%    | 82.1% | 75.0% | 100%  | 0        |
 
 单阈值基线如果按产线要求强制零过杀，漏检率会到 3.6%。本方案在零过杀的前提下把漏检压到了 0%，还额外给出缺陷类型和处置建议。
 
@@ -104,7 +104,7 @@ cd C:\Users\zmm\...\qc-multiagent-demo      # 会报 No such file or directory
 
 **方式 A：上传 zip（最简单，不需要 Git 账号）**
 
-1. 本地把项目打包成 `qc-multiagent-demo.zip`。
+1. 拿到 zip：本地把项目打包成 `qc-multiagent-demo.zip`；也可以直接在 GitHub 仓库页点 Code → Download ZIP 下载（文件名同为 `qc-multiagent-demo.zip`）。
 2. 在云端环境里上传：
    - Code Server：把 zip 拖到左侧 EXPLORER 文件树里的 `JOVYAN` 那一行上（松手后右下角出现上传进度才算写进了磁盘）；或右键 `JOVYAN` / 文件树右上角 `...` → Upload...。
      - 注意，拖到右侧编辑器空白区不算上传，那只是打开这个文件（还会弹 Workspace Trust 提示），文件不会存盘。
@@ -114,7 +114,7 @@ cd C:\Users\zmm\...\qc-multiagent-demo      # 会报 No such file or directory
 
 ```bash
 cd ~
-ls -lh qc-multiagent-demo.zip     # 应显示约 1.2M；若没有此行，说明上传未成功
+ls -lh qc-multiagent-demo.zip     # 应显示几 MB 量级；若没有此行，说明上传未成功
 
 # 解压：优先用 Python 标准库（云端镜像常缺 unzip 命令）
 python -m zipfile -e qc-multiagent-demo.zip .
@@ -124,7 +124,7 @@ cd qc-multiagent-demo
 pwd && ls          # 确认能看到 app.py / requirements.txt
 ```
 
-> 注意：AUP 云端容器默认没有 unzip 命令，直接执行会报 `bash: unzip: command not found`。用上面的 `python -m zipfile -e`（把 python 换成 python3 也行），它不依赖任何外部工具。
+> 注意：AUP 云端容器默认没有 unzip 命令，直接执行会报 `bash: unzip: command not found`。用上面的 `python -m zipfile -e`（把 python 换成 python3 也行），它不依赖任何外部工具。  
 > 如果 ls 找不到 zip，先定位：`find ~ -maxdepth 5 -name "qc-multiagent-demo*" 2>/dev/null`。
 
 **方式 B：从 GitHub / Gitee 克隆（推荐，顺便满足开源要求）**
@@ -201,12 +201,11 @@ python3.11 -m venv ~/venv && source ~/venv/bin/activate
 python -m pip install -U pip && python -m pip install -r requirements.txt
 ```
 
-
 ### 4.4 访问 Demo 页面
 
 启动成功后终端会打印 `[i] 访问地址：https://.../proxy/7860/`，浏览器直接打开这个地址（末尾的 `/` 要带上）：
 
-- Jupyter Notebook / Code Server 环境都走 jupyter-server-proxy，地址形如
+- Jupyter Notebook / Code Server 环境都走 jupyter-server-proxy，地址形如  
   `https://tpe.aupcloud.io/user/<你的用户名>/proxy/7860/`
 - Code Server 环境也可以从 PORTS（端口）面板里点 `7860` 右侧图标 → Open in Browser；没出现的话点 Add Port 填 `7860`。
 
@@ -296,10 +295,11 @@ python app.py
 
 本 Demo 的合成数据是夹具定位版（工件朝向固定，便于模板对齐），属于受控的简化设定。要迁移到 MVTec AD 的 `screw` / `nut` 类别，只需替换数据来源和感知层对齐这两块，Agent 与优化闭环可以原样复用：
 
-1. 数据接入：用 MVTec 提供的 per-image ground truth mask 生成和 `synthetic_data.py` 相同结构的标签
+1. 数据接入：用 MVTec 提供的 per-image ground truth mask 生成和 `synthetic_data.py` 相同结构的标签  
    `{"part": "screw"/"nut", "defect": 类型, "severity": ..., "grade": ...}`，把图像与标签喂给 `pipeline.prepare()`。
 2. 感知对齐：MVTec 工件姿态有变化，模板差分前要先做配准/对齐（比如基于关键点的仿射变换）。也可以直接把感知层换成预训练异常检测模型（PatchCore / PaDiM），只要它输出的特征字段和本 Demo 同名（`anomaly_score_pct`、`max_region_area`、`max_elongation`、`geo_distortion` 等），后面的流程就不用改。
 3. 提示词优化：`optimize_loop` 在 dev 集上跑，最后在 test 集汇报，流程不变。这也是它比对着测试集手调更靠谱的地方。
+
 
 反思 Agent 反推判据边界的逻辑在真实数据上同样适用，因为它只依赖标注样本的特征分布，和数据来源无关。
 
@@ -405,4 +405,3 @@ git add -A && git commit -m "docs: 回填开源仓库地址" && git push
 ```
 
 ---
-
