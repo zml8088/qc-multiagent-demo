@@ -97,6 +97,7 @@ cd qc-multiagent-demo
 ```bash
 # 1. 准备环境（推荐用自带 venv 或任意 Python 3.10+）
 pip install -r requirements.txt
+python -c "import cv2, gradio, numpy, matplotlib; print('deps OK')"   # 验证装进了当前 python
 
 # 2. 快速自检（一分钟，确认优化闭环跑通，末行打印 OK 即通过）
 python selftest.py
@@ -189,6 +190,10 @@ ls                               # 必须看到 app.py、requirements.txt
 python -m pip install -r requirements.txt
 
 python -c "import cv2, gradio, numpy, matplotlib; print('deps OK')"   # 验证装进了当前 python
+
+python selftest.py           # 快速自检：末行打印 OK: 优化闭环跑通。即通过
+
+python run_experiment.py     # 完整实验：输出 README 表 1 的正式数字
 
 QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/<用户名>/proxy/7860 python app.py
 #成功后会弹出一个打开网站的提示，打开即可
