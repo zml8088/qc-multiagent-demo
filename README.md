@@ -8,7 +8,7 @@
 
 ## 1. 这个 Demo 解决什么问题
 
-> 开源仓库：https://github.com/zml8088/qc-multiagent-demo （克隆与云端部署命令见第 3、4 节）
+> 开源仓库：<https://github.com/zml8088/qc-multiagent-demo> （克隆与云端部署命令见第 3、4 节）
 
 动手之前主要想了三件事：
 
@@ -129,7 +129,7 @@ pwd && ls          # 确认能看到 app.py / requirements.txt
 > 注意：AUP 云端容器默认没有 unzip 命令，直接执行会报 `bash: unzip: command not found`。用上面的 `python -m zipfile -e`（把 python 换成 python3 也行），它不依赖任何外部工具。  
 > 如果 ls 找不到 zip，先定位：`find ~ -maxdepth 5 -name "qc-multiagent-demo*" 2>/dev/null`。
 
-**方式 B：从 GitHub / Gitee 克隆（推荐，顺便满足开源要求）**
+**方式 B：从 GitHub / Gitee 克隆（推荐，满足开源要求）**
 
 先把本地仓库推到 GitHub，然后在云端：
 
@@ -139,7 +139,7 @@ git clone https://github.com/zml8088/qc-multiagent-demo.git qc-multiagent-demo
 cd qc-multiagent-demo
 ```
 
-**方式 C：云端直接新建文件逐个粘贴**（应急用，不推荐）
+**方式 C：云端直接新建文件逐个粘贴**（应急用）
 
 ### 4.3 安装依赖并运行
 
@@ -153,7 +153,7 @@ python -m pip install -r requirements.txt
 
 python -c "import cv2, gradio, numpy, matplotlib; print('deps OK')"   # 验证装进了当前 python
 
-QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/bjut_teach_077/proxy/7860 python app.py
+QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/<用户名>/proxy/7860 python app.py
 ```
 
 依赖为什么要这么装：用 `python -m pip` 而不是裸 `pip`，避免装到另一个解释器里。`-i` 参数不要加清华源，AUP Learning Cloud（容器是 Python 3.12 + pip 25.2）上官方 PyPI 是通的，清华源反而取不到包，加了会报 `Could not find a version that satisfies the requirement gradio>=4.0 (from versions: none)`。确实需要镜像的话换阿里云，`-i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com`。
