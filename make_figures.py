@@ -17,8 +17,9 @@ from qc_demo.synthetic_data import generate_dataset, generate_one, DEFECTS_BY_PA
 from qc_demo.perception import PerceptionModule
 from qc_demo.pipeline import prepare, optimize_loop, evaluate_points, QCPipeline, baseline_single_threshold
 
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "DejaVu Sans"]
-plt.rcParams["axes.unicode_minus"] = False
+from qc_demo.cjkfont import setup_cjk_font
+
+setup_cjk_font()
 os.makedirs("figures", exist_ok=True)
 
 

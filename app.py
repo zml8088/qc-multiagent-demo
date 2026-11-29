@@ -24,15 +24,11 @@ from qc_demo.pipeline import (QCPipeline, prepare, evaluate_points, optimize_loo
                               baseline_single_threshold)
 from qc_demo.llm_client import LLMClient
 
-# 中文字体：必须实际检查字体是否已安装（rcParams 赋值不会报错，
-# 留给画图时才发现字体缺失、中文渲染成方框）
-from matplotlib import font_manager
-_installed = {f.name for f in font_manager.fontManager.ttflist}
-for f in ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "WenQuanYi Zen Hei", "DejaVu Sans"]:
-    if f in _installed:
-        matplotlib.rcParams["font.family"] = f
-        break
-matplotlib.rcParams["axes.unicode_minus"] = False
+# 中文字体：统一走 qc_demo.cjkfont（系统字体优先，兜底用随项目分发的文泉驿微米黑）
+from qc_demo.cjkfont import setup_cjk_font
+_font = setup_cjk_font()
+if _font:
+    print(f"[demo] 中文字体: {_font}")
 
 SEED = 2026
 random.seed(SEED)

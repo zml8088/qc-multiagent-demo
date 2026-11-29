@@ -151,7 +151,7 @@ python -m pip install -r requirements.txt
 
 python -c "import cv2, gradio, numpy, matplotlib; print('deps OK')"   # 验证装进了当前 python
 
-QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/<用户名>/proxy/7860 python app.py
+QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/bjut_teach_077/proxy/7860 python app.py
 ```
 
 依赖为什么要这么装：用 `python -m pip` 而不是裸 `pip`，避免装到另一个解释器里。`-i` 参数不要加清华源，AUP Learning Cloud（容器是 Python 3.12 + pip 25.2）上官方 PyPI 是通的，清华源反而取不到包，加了会报 `Could not find a version that satisfies the requirement gradio>=4.0 (from versions: none)`。确实需要镜像的话换阿里云，`-i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com`。
@@ -257,6 +257,9 @@ qc-multiagent-demo/
 │   ├── llm_client.py      # 可插拔 LLM 客户端（OpenAI 兼容）+ 内置模拟器
 │   ├── agents.py          # 缺陷分析 / 分级决策 / 反思优化 三个 Agent
 │   ├── pipeline.py        # 流水线、评测、优化闭环、单阈值基线
+│   ├── cjkfont.py         # 中文字体配置（系统字体优先，兜底用 fonts/ 内置字体）
+│   ├── fonts/
+│   │   └── wqy-microhei.ttc    # 随项目分发的文泉驿微米黑（裸容器下图表中文兜底）
 │   └── __init__.py
 ├── figures/
 │   ├── fig0_architecture.png   # 系统架构图（由 tools/make_architecture.py 生成）
