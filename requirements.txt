@@ -1,5 +1,6 @@
-# 实测通过环境：Python 3.12.11（AUP Learning Cloud）/ 3.13.14（本地 Windows）
-# 实测版本：gradio 6.30.0 / 6.32.0 · opencv 5.1.0 · numpy 2.5.5 · matplotlib 3.11.2 · requests 2.34.2
+# Verified environments: Python 3.12.11 (AUP Learning Cloud) / 3.13.14 (local Windows)
+# Tested versions: gradio 6.30.0 / 6.32.0, opencv 5.1.0, numpy 2.5.5, matplotlib 3.11.2, requests 2.34.2
+# NOTE: ASCII-only on purpose so pip can parse this file under any locale (e.g. GBK cmd on Windows).
 gradio>=4.0
 opencv-python-headless>=4.8
 numpy>=1.24
