@@ -8,6 +8,8 @@
 
 ## 1. 这个 Demo 解决什么问题
 
+> 开源仓库：https://github.com/zml8088/qc-multiagent-demo （克隆与云端部署命令见第 3、4 节）
+
 动手之前主要想了三件事：
 
 1. 数据从哪来。产线级别的标注数据集不好找，这里用 OpenCV 程序化合成缺陷图像，生成的时候就带着 ground truth，仓库不依赖任何外部数据。
@@ -129,7 +131,7 @@ pwd && ls          # 确认能看到 app.py / requirements.txt
 
 **方式 B：从 GitHub / Gitee 克隆（推荐，顺便满足开源要求）**
 
-先把本地仓库推到 GitHub/Gitee（见文末第 10 节），然后在云端：
+先把本地仓库推到 GitHub，然后在云端：
 
 ```bash
 cd ~
@@ -151,7 +153,7 @@ python -m pip install -r requirements.txt
 
 python -c "import cv2, gradio, numpy, matplotlib; print('deps OK')"   # 验证装进了当前 python
 
-QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/<用户名>/proxy/7860 python app.py
+QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/bjut_teach_077/proxy/7860 python app.py
 ```
 
 依赖为什么要这么装：用 `python -m pip` 而不是裸 `pip`，避免装到另一个解释器里。`-i` 参数不要加清华源，AUP Learning Cloud（容器是 Python 3.12 + pip 25.2）上官方 PyPI 是通的，清华源反而取不到包，加了会报 `Could not find a version that satisfies the requirement gradio>=4.0 (from versions: none)`。确实需要镜像的话换阿里云，`-i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com`。
@@ -293,7 +295,6 @@ qc-multiagent-demo/
 │   └── publish.sh             # 一键绑 remote 并推送到 GitHub / Gitee
 ```
 
----
 
 ## 6. 接入真实大模型（可选）
 
@@ -318,7 +319,6 @@ python app.py
    `{"part": "screw"/"nut", "defect": 类型, "severity": ..., "grade": ...}`，把图像与标签喂给 `pipeline.prepare()`。
 2. 感知对齐：MVTec 工件姿态有变化，模板差分前要先做配准/对齐（比如基于关键点的仿射变换）。也可以直接把感知层换成预训练异常检测模型（PatchCore / PaDiM），只要它输出的特征字段和本 Demo 同名（`anomaly_score_pct`、`max_region_area`、`max_elongation`、`geo_distortion` 等），后面的流程就不用改。
 3. 提示词优化：`optimize_loop` 在 dev 集上跑，最后在 test 集汇报，流程不变。这也是它比对着测试集手调更靠谱的地方。
-
 
 反思 Agent 反推判据边界的逻辑在真实数据上同样适用，因为它只依赖标注样本的特征分布，和数据来源无关。
 
@@ -351,76 +351,3 @@ python app.py
 - 云端页面全显示错误，右上角 `Unexpected token '<'`：代理子路径没传给 Gradio。用完整 URL 前缀重启：`QCDEMO_ROOT_PATH=https://<域名>/user/<用户名>/proxy/7860 python app.py`，详见 4.4.1。
 - `ModuleNotFoundError: No module named 'cv2'`：依赖没装（或者 pip 和 python 不是同一个环境）。用 `python -m pip install -r requirements.txt` 装；报 `externally-managed-environment` 的话加 `--user`。装完用 `which python && which pip && python -m pip -V` 核对路径是否一致。
 - `ERROR: Could not find a version that satisfies the requirement gradio>=4.0 (from versions: none)`：pip 从索引里拿不到任何候选版本。三种可能：① 镜像站不可用/被代理拦截（换回默认 PyPI 或换个镜像）；② 当前 Python 版本过低（gradio 5/6 要求 ≥3.10，gradio 4 要求 ≥3.8），先 `python -V` 确认；③ pip 版本太旧（`python -m pip install -U pip`）。排查顺序见 4.3.1。
-
----
-
-## 10. 开源发布（GitHub / Gitee）
-
-本地仓库已经初始化并提交（分支 `master`）。发布按五步走：建空仓库、准备令牌、推送、设为 Public、回填地址。最后一定要确认仓库是 Public，用无痕窗口打开链接能看到文件才算数。
-
-### 10.1 第一步　在平台新建空仓库
-
-GitHub　右上角 `+` → New repository，Repository name 建议填 `qc-multiagent-demo`，可见性先选 Private（检查无误后再转 Public）。Add a README file、Add .gitignore、Choose a license 这三项都不要勾，本地已有这些文件，勾了首次 push 会冲突。
-
-Gitee　右上角 `+` → 新建仓库，路径填同名，同样不要勾选使用 Readme 文件初始化仓库这个选项。
-
-### 10.2 第二步　准备令牌（不是登录密码）
-
-GitHub 自 2021 年起不再接受账号密码推送，必须用 Personal Access Token。
-
-GitHub　Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)，Note 任意，Expiration 选 90 days，只勾 `repo` 一项即可。生成后**立刻复制保存**，离开页面就再也看不到。
-
-Gitee　头像 → 设置 → 安全设置 → 私人令牌 → 生成新令牌，勾选 `projects`，同样只显示一次。
-
-推送时终端会问两样东西，用户名填你的**账号名**，密码框粘贴刚才的**令牌**。粘贴后不回显是正常的，回车即可。
-
-### 10.3 第三步　推送（两条路，选一条）
-
-**方式 A　一键脚本（推荐）**
-
-```bash
-cd qc-multiagent-demo
-
-# 只推 GitHub
-bash tools/publish.sh <你的GitHub用户名>
-
-# GitHub + Gitee 都推
-bash tools/publish.sh <你的GitHub用户名> qc-multiagent-demo <你的Gitee用户名>
-```
-
-脚本会自动把分支统一为 `main`、绑定 remote、推送，并把 README 里的 `<用户名>` `<仓库名>` 占位符替换成真实地址。令牌仍由 git 交互式询问，脚本不读取也不保存。
-
-**方式 B　手动执行**
-
-```bash
-cd qc-multiagent-demo
-
-# GitHub
-git remote add origin https://github.com/zml8088/qc-multiagent-demo.git
-git branch -M main
-git push -u origin main        # 口令处填 Personal Access Token
-
-# Gitee（如需两个平台都发）
-git remote add gitee https://gitee.com/zml8088/qc-multiagent-demo.git
-git push -u gitee main         # 口令处填 Gitee 私人令牌
-```
-
-> 提示 `remote origin already exists` 说明之前绑过，先 `git remote remove origin` 再重来；提示 `failed to push some refs` 多半是建仓库时勾了 README，先 `git pull origin main --rebase` 合并后再 push。
-
-### 10.4 第四步　设为 Public
-
-GitHub　仓库页 → Settings → General → Danger Zone → Change visibility → Change to public。
-
-Gitee　仓库页 → 管理 → 仓库设置 → 开源。
-
-设完用**无痕窗口**（未登录状态）打开仓库地址，能看到文件列表即视为满足课程要求，建议截图留存。
-
-### 10.5 第五步　核对地址回填
-
-本仓库的地址已回填进 4.2 节的 `git clone` 示例与本文 10.3 方式 B；若以后更换仓库名或账号，把这两处连同 remote 地址一起改掉即可，改完提交并推送。
-
-```bash
-git add -A && git commit -m "docs: 回填开源仓库地址" && git push
-```
-
----
