@@ -8,10 +8,12 @@
 
 ## 新用户从这里开始
 
+我是这个项目的作者，下面按我自己带人复现的顺序写，你照着做就能跑起来。代码只有一个来源：**GitHub 仓库**（<https://github.com/zml8088/qc-multiagent-demo>），没有打包好的压缩包，也不用找我要——克隆或网页下载拿到的就是最新版。
+
 只想把项目跑起来看效果，按下面顺序看，十分钟够：
 
-1. **第 3 节 快速开始（本地）**——装依赖、跑实验、启动页面，命令可直接复制，Windows 本机走这条路最快。
-2. **第 4 节 AUP 云端演示**——要发链接给别人看或答辩演示，重点看 4.2（传项目）、4.3（装依赖并启动）、4.4（访问页面）；4.5 是三个页签的实拍截图，可以先看图了解界面长什么样。
+1. **第 3 节 快速开始（本地）**——先从仓库拿代码（克隆或 Download ZIP），再装依赖、跑实验、启动页面，命令可直接复制。
+2. **第 4 节 AUP 云端演示**——要发链接给别人看或答辩演示，重点看 4.2（从仓库把代码弄到云端）、4.3（装依赖并启动）、4.4（访问页面）；4.5 是三个页签的实拍截图，可以先看图了解界面长什么样。
 3. **第 1 节 效果表**——三种方案的六项指标，跑完对照着看数字。
 4. **第 9 节 已知问题与避坑**——跑不通先来这里，云端代理子路径、字体缺字、pip 编码这几个高频坑都写了。
 5. **VERIFICATION.md**——一份外部使用者验证记录，说明别人照着文档也能跑通。
@@ -75,12 +77,24 @@
 
 ## 3. 快速开始（本地）
 
-命令都在终端里跑。先进入项目根目录，就是 README 和 `app.py` 所在的那个文件夹。
+下面所有命令都在终端里跑。我按零基础的情形写：假设你手上只有仓库链接，本地还没有这个项目。
+
+**第 0 步：把代码拿到本地。** 二选一：
+
+- **方式 A：克隆（推荐）**。装了 Git 的话，在你想放项目的目录下打开终端：
 
 ```bash
-# 0. 进入项目根目录（路径按你机器上的实际位置改）
+git clone https://github.com/zml8088/qc-multiagent-demo.git
 cd qc-multiagent-demo
+```
 
+- **方式 B：网页下载 ZIP**。没有 Git 也没关系，浏览器打开 <https://github.com/zml8088/qc-multiagent-demo> → 点绿色 **Code** 按钮 → **Download ZIP** → 解压，得到一个 `qc-multiagent-demo-main` 文件夹，进去即可。以后想更新，回仓库页重新下载一次就行。
+
+不管哪种方式，接下来都在这个项目根目录里操作——判断标准是当前目录能看到 `README.md` 和 `app.py`。
+
+**第 1 步：装依赖、跑起来。**
+
+```bash
 # 1. 准备环境（推荐用自带 venv 或任意 Python 3.10+）
 pip install -r requirements.txt
 
@@ -116,25 +130,39 @@ AUP Learning Cloud（`tpe.aupcloud.io`）是 JupyterHub 那一套，登录后先
 cd C:\Users\zmm\...\qc-multiagent-demo      # 会报 No such file or directory
 ```
 
-是必然失败的，云端没有 C: 盘，bash 里反斜杠 `\` 也不是路径分隔符。得先把代码传上去，下面三种方式选一种：
+是必然失败的，云端没有 C: 盘，bash 里反斜杠 `\` 也不是路径分隔符。代码和本地一样只有一个来源——GitHub 仓库，得从仓库弄到云端。两种方式，推荐方式 A：
 
-**方式 A：上传 zip（最简单，不需要 Git 账号）**
+**方式 A：在云端直接 git clone（最简单，一条命令，推荐）**
 
-1. 拿到 zip：本地把项目打包成 `qc-multiagent-demo.zip`；也可以直接在 GitHub 仓库页点 Code → Download ZIP 下载（文件名同为 `qc-multiagent-demo.zip`）。
-2. 在云端环境里上传：
+仓库是公开的，不用登录、不用令牌，在云端终端里执行：
+
+```bash
+cd ~
+git clone https://github.com/zml8088/qc-multiagent-demo.git
+cd qc-multiagent-demo
+pwd && ls          # 确认能看到 app.py / requirements.txt
+```
+
+以后我要是更新了代码，你回云端 `cd ~/qc-multiagent-demo && git pull` 就能同步到最新版。
+
+**方式 B：下载 ZIP 再上传（没装 Git 时用）**
+
+1. 下载 zip：浏览器打开 <https://github.com/zml8088/qc-multiagent-demo> → 绿色 **Code** → **Download ZIP**，得到 `qc-multiagent-demo-main.zip`。
+2. 上传：
    - Code Server：把 zip 拖到左侧 EXPLORER 文件树里的 `JOVYAN` 那一行上（松手后右下角出现上传进度才算写进了磁盘）；或右键 `JOVYAN` / 文件树右上角 `...` → Upload...。
      - 注意，拖到右侧编辑器空白区不算上传，那只是打开这个文件（还会弹 Workspace Trust 提示），文件不会存盘。
    - JupyterLab：点左侧文件浏览器顶部的 ↑ 上传按钮，选 zip。
    - 上传后默认落在 `/home/jovyan/` 下。
-3. 先确认文件真的在服务器上，再解压：
+3. 确认文件真的传上去了，再解压并统一目录名（后面命令都按 `qc-multiagent-demo` 这个目录名写）：
 
 ```bash
 cd ~
-ls -lh qc-multiagent-demo.zip     # 应显示几 MB 量级；若没有此行，说明上传未成功
+ls -lh qc-multiagent-demo-main.zip   # 应显示几 MB 量级；若没有此行，说明上传未成功
 
 # 解压：优先用 Python 标准库（云端镜像常缺 unzip 命令）
-python -m zipfile -e qc-multiagent-demo.zip .
-# 若系统装了 unzip，也可用：unzip -q qc-multiagent-demo.zip -d .
+python -m zipfile -e qc-multiagent-demo-main.zip .
+mv qc-multiagent-demo-main qc-multiagent-demo   # 改成统一目录名
+# 若系统装了 unzip，也可用：unzip -q qc-multiagent-demo-main.zip -d .
 
 cd qc-multiagent-demo
 pwd && ls          # 确认能看到 app.py / requirements.txt
@@ -143,21 +171,11 @@ pwd && ls          # 确认能看到 app.py / requirements.txt
 > 注意：AUP 云端容器默认没有 unzip 命令，直接执行会报 `bash: unzip: command not found`。用上面的 `python -m zipfile -e`（把 python 换成 python3 也行），它不依赖任何外部工具。  
 > 如果 ls 找不到 zip，先定位：`find ~ -maxdepth 5 -name "qc-multiagent-demo*" 2>/dev/null`。
 
-**方式 B：从 GitHub / Gitee 克隆（推荐，满足开源要求）**
-
-先把本地仓库推到 GitHub，然后在云端：
-
-```bash
-cd ~
-git clone https://github.com/zml8088/qc-multiagent-demo.git qc-multiagent-demo
-cd qc-multiagent-demo
-```
-
-**方式 C：云端直接新建文件逐个粘贴**（应急用）
+**方式 C：在云端手动新建文件、逐个粘贴代码**（以上两种都不可用时的应急办法，文件多，不推荐）
 
 ### 4.3 安装依赖并运行
 
-确认当前目录里能看到 `app.py`。解压完照着下面这一段执行就行，`<用户名>` 换成你自己的，本课程环境是 `bjut_teach_077`：
+确认当前目录里能看到 `app.py`。拿到代码后照着下面这一段执行就行，`<用户名>` 换成你自己的，本课程环境是 `bjut_teach_077`：
 
 ```bash
 cd ~/qc-multiagent-demo          # 路径以你实际解压/克隆的位置为准
@@ -307,7 +325,7 @@ qc-multiagent-demo/
 │   ├── make_samples.py        # 把合成样本导出为图片（含总览图与 CSV）
 │   ├── make_architecture.py   # 生成系统架构图 figures/fig0_architecture.png
 │   ├── make_report_docx.py    # 把实践报告 Markdown 排版为 .docx（宋体/黑体/表格/页码）
-│   └── publish.sh             # 一键绑 remote 并推送到 GitHub / Gitee
+│   └── publish.sh             # 发布辅助脚本（运行项目用不到）
 ```
 
 
@@ -362,7 +380,7 @@ python app.py
 - 目标函数偏向漏检。`_score()` 里漏检权重最高，因为工业上漏检等于不良品流出，代价最大。
 - 随机种子。`run_experiment.py` 用 `seed=7`（dev）/ `seed=99`（test），复现请保持一致。
 - Code Server 拖入 zip 后弹 `Do you want to allow untrusted files in this workspace?` 提示框：这是 VS Code 的 Workspace Trust 提示（打开工作区外部的文件前先问一下），不是报错。点 Open 即可；点 Open in Restricted Mode 会禁用扩展/调试，没必要。随后关掉被打开的 zip 标签页（二进制没法显示），在终端解压才是正解。
-- 云端没有 unzip 命令：`bash: unzip: command not found` 很常见（镜像里没装）。用 Python 标准库解压：`python -m zipfile -e qc-multiagent-demo.zip .`。
+- 云端没有 unzip 命令：`bash: unzip: command not found` 很常见（镜像里没装）。用 Python 标准库解压：`python -m zipfile -e qc-multiagent-demo-main.zip .`。
 - `cd xxx.zip` 会报 Not a directory：cd 只能进目录，zip 是文件。解压得到 `qc-multiagent-demo/` 目录后再 cd 进去。
 - 云端页面全显示错误，右上角 `Unexpected token '<'`：代理子路径没传给 Gradio。用完整 URL 前缀重启：`QCDEMO_ROOT_PATH=https://<域名>/user/<用户名>/proxy/7860 python app.py`，详见 4.4.1。
 - `ModuleNotFoundError: No module named 'cv2'`：依赖没装（或者 pip 和 python 不是同一个环境）。用 `python -m pip install -r requirements.txt` 装；报 `externally-managed-environment` 的话加 `--user`。装完用 `which python && which pip && python -m pip -V` 核对路径是否一致。
