@@ -151,7 +151,7 @@ python -m pip install -r requirements.txt
 
 python -c "import cv2, gradio, numpy, matplotlib; print('deps OK')"   # 验证装进了当前 python
 
-QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/bjut_teach_077/proxy/7860 python app.py
+QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/<用户名>/proxy/7860 python app.py
 ```
 
 依赖为什么要这么装：用 `python -m pip` 而不是裸 `pip`，避免装到另一个解释器里。`-i` 参数不要加清华源，AUP Learning Cloud（容器是 Python 3.12 + pip 25.2）上官方 PyPI 是通的，清华源反而取不到包，加了会报 `Could not find a version that satisfies the requirement gradio>=4.0 (from versions: none)`。确实需要镜像的话换阿里云，`-i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com`。
@@ -229,7 +229,23 @@ Demo 有三个页签：
 
 ---
 
-### 4.5 样本数据在哪里？
+### 4.5 界面预览
+
+下面是 Demo 三个页签的实际运行截图（运行环境：AUP Learning Cloud，内置模拟器模式，与本地结果完全一致）。
+
+**① 单件抽检**——点「抽检一件」随机生成一件工件：左侧为合成缺陷图像，右侧为感知层输出的异常热力图；下方依次是感知报告（几何特征 JSON，含疑似区域框、拉长率、峰强等）、缺陷分析 Agent 与分级决策 Agent 的输出；中部「真值 vs 判定」自动核对感知判定与真值标注是否一致（截图中一次判定不一致的样例，正好用于展示反思机制的触发场景）。
+
+![单件抽检页签：感知热力图与两级 Agent 输出](figures/project_view1.png)
+
+**② 提示词自动优化**——点「运行优化环」后，反思 Agent 从误判样本中反推判据修正并写回提示词：左图为检测指标（漏检率、过杀率）随优化轮次的收敛曲线，右图为决策指标（缺陷类型准确率、分级一致率）的变化；下方 Round 0–10 是每轮判据修改的完整日志（第 9、10 轮已收敛无修改），底部为优化前后提示词全文对照。本例中漏检率 18.8%→0.0%、过杀率保持 0.0%、缺陷类型准确率 62.5%→82.5%。
+
+![提示词自动优化页签：指标收敛曲线与迭代日志](figures/project_view2.png)
+
+**③ 对照实验**——一键生成三种方案在同一测试集上的对照表：单模型阈值基线（漏检 1.2%、过杀 12.5%、万元损失 7.5 万）、多智能体+人工提示词（漏检 18.8%、损失 62.5 万）、本方案自动优化（漏检/过杀均为 0、损失 0），并附读法说明——基线只能回答"良/不良"，多智能体额外给出缺陷类型与处置建议。
+
+![对照实验页签：三方案六项指标对照表](figures/project_view3.png)
+
+### 4.6 样本数据在哪里？
 
 这个项目没有现成的样本文件夹，样本是运行时用代码现生成的，仓库能轻一点，真值也不会错。
 
