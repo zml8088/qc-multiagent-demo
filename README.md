@@ -50,8 +50,6 @@
 
 ## 2. 系统架构
 
-![系统架构图](figures/fig0_architecture.png)
-
 四个部分各自干的事：
 
 - 感知层：模板差分 + 形态学闭运算 + 连通域 + 轮廓几何，输出 `anomaly_score`、可疑区域数/面积/长宽比、几何畸变、面积偏差这些特征。它和提示词完全无关，提示词怎么改都不会影响特征提取。
@@ -323,7 +321,6 @@ qc-multiagent-demo/
 │   │   └── wqy-microhei.ttc    # 随项目分发的文泉驿微米黑（裸容器下图表中文兜底）
 │   └── __init__.py
 ├── figures/
-│   ├── fig0_architecture.png   # 系统架构图（由 tools/make_architecture.py 生成）
 │   ├── fig1_optimization.png   # 提示词优化曲线
 │   ├── fig2_samples.png        # 合成缺陷样本示例
 │   └── fig3_feature_space.png  # 感知特征空间（良品/缺陷分布）
@@ -333,7 +330,6 @@ qc-multiagent-demo/
 │   └── labels.csv               # 每张图的真值（part/defect/severity/grade）
 ├── tools/
 │   ├── make_samples.py        # 把合成样本导出为图片（含总览图与 CSV）
-│   ├── make_architecture.py   # 生成系统架构图 figures/fig0_architecture.png
 │   ├── make_report_docx.py    # 把实践报告 Markdown 排版为 .docx（宋体/黑体/表格/页码）
 │   └── publish.sh             # 发布辅助脚本（运行项目用不到）
 ```
@@ -373,7 +369,6 @@ python app.py
 
 | 图  | 文件                               | 说明                                       |
 | -- | -------------------------------- | ---------------------------------------- |
-| 图0 | `figures/fig0_architecture.png`  | 系统架构图（感知层 + 三智能体 + 反思优化闭环）               |
 | 图1 | `figures/fig1_optimization.png`  | 提示词自动优化曲线（漏检/过杀/类型/分级随轮次变化）              |
 | 图2 | `figures/fig2_samples.png`       | 合成的螺丝/螺母缺陷样本（划痕、变形/色差、缺料、锈蚀，含机加工纹理与光照波动） |
 | 图3 | `figures/fig3_feature_space.png` | 感知特征空间，良品与各类缺陷的分布边界                      |
