@@ -33,17 +33,15 @@
 | A3 | `python run_experiment.py`        | 打印 dev=140 / test=160；【结果】行显示 `漏检=0.000 过杀=0.000 查全=1.000 类型=0.821 分级=0.750 综合=1.000 损失=0`，与 README 表 1 最后一行一致 | 成功：【结果】优化后 @test（独立测试集） <br />漏检=0.000 过杀=0.000 查全=1.000 类型=0.821 分级=0.750 综合=1.000 损失=0 |
 | A4 | `python app.py`                   | 终端打印 `[demo] 中文字体: ...` 和本地访问地址；浏览器打开 `http://localhost:7860`，页面有三个页签，点抽检能出图                                   | 成功                                                                                       |
 
-> 若 pip 报中文解码错误（`UnicodeDecodeError`）：requirements.txt 已改为纯 ASCII 注释，正常不会遇到；遇到请确认 pip 版本 ≥20。
-
 ---
 
 ## 场景 B：AUP Learning Cloud 云端验证
 
 ### B.1 环境信息
 
-- 平台账号 / 镜像：【待填：例如 bjut_teach_077 / Code Server 或 JupyterLab，CPU 环境】
-- Python 版本：【待填：云端 `python -V` 的输出，通常 3.12】
-- 项目获取方式：【待填：`git clone https://github.com/zml8088/qc-multiagent-demo.git`，或 Download ZIP 后上传解压】
+- 平台账号 / 镜像： AUP Learning Cloud账号：bjut_teach_077
+- Python 版本：云端 `python -V` 的输出，3.12
+- 项目获取方式：`git clone https://github.com/zml8088/qc-multiagent-demo.git`
 
 ### B.2 验证步骤
 
@@ -56,8 +54,6 @@
 | B3 | `python selftest.py`                                                                                  | 末行打印 `OK: 优化闭环跑通。`；末段 `提示词版本数: 7`（与本地 A2 一致）                                                                                   | 成功：提示词版本数: 7<br />OK: 优化闭环跑通。                                                            |
 | B4 | `python run_experiment.py`                                                                            | 【结果】行 `漏检=0.000 过杀=0.000 类型=0.821 分级=0.750 综合=1.000 损失=0`（与本地 A3、README 表 1 一致）                                                | 成功：【结果】优化后 @test（独立测试集） <br />漏检=0.000 过杀=0.000 查全=1.000 类型=0.821 分级=0.750 综合=1.000 损失=0 |
 | B5 | `QCDEMO_ROOT_PATH=https://tpe.aupcloud.io/user/<用户名>/proxy/7860 python app.py`                        | 打印 `[demo] 中文字体: ...`、`[i] root_path = https://tpe.aupcloud.io/user/<用户名>/proxy/7860`、`[i] 访问地址：.../`；浏览器打开该地址，三个页签正常、图表中文不是方框 | 成功                                                                                       |
-
-> B5 中 `<用户名>` 替换为验证人自己的平台账号；前缀必须和浏览器地址栏一字不差（带 `https://`、不带尾部斜杠）。若页面能打开但组件报 `Unexpected token '<'`，是代理子路径没配对，按 README 4.4.1 用完整 URL 重启即可。
 
 ---
 
