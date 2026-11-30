@@ -10,7 +10,7 @@
 
 我是这个项目的作者，下面按我自己带人复现的顺序写，你照着做就能跑起来。代码只有一个来源：**GitHub 仓库**（<https://github.com/zml8088/qc-multiagent-demo>），克隆或网页下载拿到的就是最新版。
 
-**演示视频**：2 分 55 秒录屏（覆盖安装 → 跑通 → 真实输入 → 输出结果全流程），见仓库根目录 [`演示视频.mp4`](https://github.com/zml8088/qc-multiagent-demo/blob/main/演示视频.mp4)，点开后可直接在线观看或下载。
+**演示视频**：2 分 55 秒录屏（覆盖安装 → 跑通 → 真实输入 → 输出结果全流程），见仓库根目录 （<https://github.com/zml8088/qc-multiagent-demo/blob/main/演示视频.mp4>），点开后可直接在线观看或下载。
 
 把项目跑起来看效果，按下面顺序看：
 
@@ -299,6 +299,7 @@ Demo 有三个页签：
 - 想看到图片文件的话，跑 `python tools/make_samples.py`，会在 `samples/` 下导出 26 张样本（命名 `件型__缺陷__严重度.png`）、一张 `grid.png` 总览图，以及记录真值的 `labels.csv`。仓库里已经附了一份导出结果，可以直接打开看。
 - 报告用的样本拼图另有 `figures/fig2_samples.png`。
 - 换真实数据（MVTec AD）时，把图像放到 `data/` 下（该目录已在 .gitignore 里），按第 7 节组织标签即可。
+
 
 ## 5. 目录结构
 
